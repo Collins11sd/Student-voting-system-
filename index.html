@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Voting System</title>
+</head>
+<body>
+
+<!-- MENU BAR -->
+<div class="menu">
+  <h2>Voting Dashboard</h2>
+  <div class="menu-info">Students Voted: <span id="totalStudents">0</span></div>
+  <button id="resetBtn">Delete Votes</button>
+</div>
+
+<h1>Student Voting System</h1>
+
+<h2 id="status">Voting is OPEN</h2>
+<h3>Time Remaining: <span id="timer">60</span> seconds</h3>
+
+<h2>Vote for Candidate</h2>
+<button id="voteA">JOB President Ap</button>
+<button id="voteB">JOHN President CS</button>
+
+<h2>Results</h2>
+<p>JOB President Ap: <span id="countA">0</span></p>
+<p>JOHN President CS: <span id="countB">0</span></p>
+
+  <style>
+  /* Body & background (initial color) */
+body{
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px;
+  background-color: red; /* initial color */
+  color: black;
+  transition: background-color 1s;
+}
+
+/* Menu bar */
+.menu{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: black;
+  color: white;
+  padding: 15px 25px;
+  margin-bottom: 30px;
+  border-radius: 8px;
+}
+.menu-info{
+  font-size: 18px;
+}
+#resetBtn{
+  background: red;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+#resetBtn:hover{
+  background: darkred;
+}
+
+/* Voting status and timer */
+#status{
+  font-size: 26px;
+  margin: 20px 0;
+}
+#timer{
+  font-size: 24px;
+  color: blue;
+}
+
+/* Vote buttons */
+button{
+  padding: 15px 25px;
+  margin: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#voteA{
+  background: blue;
+  color: white;
+}
+#voteA:hover{
+  background: darkblue;
+}
+#voteB{
+  background: green;
+  color: white;
+}
+#voteB:hover{
+  background: darkgreen;
+}
+
+/* Results */
+p{
+  font-size: 20px;
+  margin: 10px;
+}
+  </style>
+<script>
+  // Votes
+let voteA = 0
+let voteB = 0
+let totalVotes = 0
+
+// Voting state
+let votingOpen = true
+
+// DOM elements
+let btnA = document.getElementById("voteA")
+let btnB = document.getElementById("voteB")
+let countA = document.getElementById("countA")
+let countB = document.getElementById("countB")
+let totalStudents = document.getElementById("totalStudents")
+let resetBtn = document.getElementById("resetBtn")
+let status = document.getElementById("status")
+let timerDisplay = document.getElementById("timer")
+
+// Background colors (rainbow)
+let colors = ["red","orange","yellow","green","blue","indigo","violet"]
+let colorIndex = 0
+
+// Timer starts at 60 seconds
+let timeLeft = 60
+
+// Initialize first background
+document.body.style.backgroundColor = colors[colorIndex]
+timerDisplay.innerText = timeLeft
+
+// Countdown function (runs every second)
+let countdown = setInterval(function(){
+
+  // Display current timer
+  timerDisplay.innerText = timeLeft
+
+  // Decrease timer
+  timeLeft--
+
+  // When timer reaches 0, toggle voting and change background
+  if(timeLeft < 0){
+    votingOpen = !votingOpen
+    timeLeft = 60 // reset timer
+
+    // Update voting status
+    if(votingOpen){
+      status.innerText = "Voting is OPEN"
+      status.style.color = "green"
+    } else {
+      status.innerText = "Voting is CLOSED"
+      status.style.color = "red"
+    }
+
+    // Change background color
+    colorIndex++
+    if(colorIndex >= colors.length) colorIndex = 0
+    document.body.style.backgroundColor = colors[colorIndex]
+  }
+
+}, 1000)
+
+// Candidate A vote
+btnA.onclick = function(){
+  if(!votingOpen){
+    alert("Voting is closed")
+    return
+  }
+  voteA++
+  totalVotes++
+  countA.innerText = voteA
+  totalStudents.innerText = totalVotes
+}
+
+// Candidate B vote
+btnB.onclick = function(){
+  if(!votingOpen){
+    alert("Voting is closed")
+    return
+  }
+  voteB++
+  totalVotes++
+  countB.innerText = voteB
+  totalStudents.innerText = totalVotes
+}
+
+// Delete votes confirmation
+resetBtn.onclick = function(){
+  let confirmDelete = confirm("Do you want to delete all votes?")
+  if(confirmDelete){
+    voteA = 0
+    voteB = 0
+    totalVotes = 0
+    countA.innerText = 0
+    countB.innerText = 0
+    totalStudents.innerText = 0
+  }
+}
+</script>
+</body>
+</html>
+
